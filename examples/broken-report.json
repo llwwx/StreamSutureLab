@@ -1,0 +1,30 @@
+{
+  "pass": false,
+  "calls": [
+    {
+      "id": "a",
+      "name": "read",
+      "args": null
+    },
+    {
+      "id": "b",
+      "name": "find",
+      "args": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "invalid_arguments",
+      "index": 0
+    },
+    {
+      "code": "invalid_arguments",
+      "index": 1
+    },
+    {
+      "code": "expected_calls_mismatch",
+      "index": null
+    }
+  ],
+  "terminal": true
+}

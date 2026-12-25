@@ -1,0 +1,29 @@
+{
+  "pass": false,
+  "calls": [
+    {
+      "id": "c1",
+      "name": "read",
+      "args": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "delta_done_mismatch",
+      "index": 0
+    },
+    {
+      "code": "item_done_mismatch",
+      "index": 0
+    },
+    {
+      "code": "invalid_arguments",
+      "index": 0
+    },
+    {
+      "code": "expected_calls_mismatch",
+      "index": null
+    }
+  ],
+  "terminal": true
+}

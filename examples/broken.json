@@ -1,0 +1,24 @@
+{
+  "format": "openai",
+  "chunks": [
+    "data: {\"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"a\", \"type\": \"function\", \"function\": {\"name\": \"read\", \"arguments\": \"{\\\"x\\\":\"}}, {\"index\": 1, \"id\": \"b\", \"type\": \"function\", \"function\": {\"name\": \"find\", \"arguments\": \"{\\\"q\\\":\\\"\"}}]}}]}\n\n",
+    "data: {\"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\n",
+    "data: [DONE]\n\n"
+  ],
+  "expected": [
+    {
+      "id": "a",
+      "name": "read",
+      "args": {
+        "x": 2
+      }
+    },
+    {
+      "id": "b",
+      "name": "find",
+      "args": {
+        "q": "foo"
+      }
+    }
+  ]
+}

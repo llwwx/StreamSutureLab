@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "calls": [
+    {
+      "id": "a",
+      "name": "read",
+      "args": {
+        "x": 2
+      }
+    },
+    {
+      "id": "b",
+      "name": "find",
+      "args": {
+        "q": "foo"
+      }
+    }
+  ],
+  "issues": [],
+  "terminal": true
+}

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="504pt" viewBox="0 0 864 504" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-20T14:43:10.053720</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 504
+L 864 504
+L 864 0
+L 0 0
+z
+" style="fill: #f2f5f4"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 47.52 427.392
+L 540 427.392
+Q 551.232 427.392 551.232 420.84
+L 551.232 138.6
+Q 551.232 132.048 540 132.048
+L 47.52 132.048
+Q 36.288 132.048 36.288 138.6
+L 36.288 420.84
+Q 36.288 427.392 47.52 427.392
+z
+" style="fill: #ffffff; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 572.832 427.392
+L 816.48 427.392
+Q 827.712 427.392 827.712 420.84
+L 827.712 138.6
+Q 827.712 132.048 816.48 132.048
+L 572.832 132.048
+Q 561.6 132.048 561.6 138.6
+L 561.6 420.84
+Q 561.6 427.392 572.832 427.392
+z
+" style="fill: #ffffff; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 76.032 268.632
+L 128.736 268.632
+Q 139.968 268.632 139.968 262.08
+L 139.968 214.2
+Q 139.968 207.648 128.736 207.648
+L 76.032 207.648
+Q 64.8 207.648 64.8 214.2
+L 64.8 262.08
+Q 64.8 268.632 76.032 268.632
+z
+" style="fill: #e2f1ed; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 157.0752 268.632
+L 209.7792 268.632
+Q 221.0112 268.632 221.0112 262.08
+L 221.0112 214.2
+Q 221.0112 207.648 209.7792 207.648
+L 157.0752 207.648
+Q 145.8432 207.648 145.8432 214.2
+L 145.8432 262.08
+Q 145.8432 268.632 157.0752 268.632
+z
+" style="fill: #e2f1ed; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 238.1184 268.632
+L 290.8224 268.632
+Q 302.0544 268.632 302.0544 262.08
+L 302.0544 214.2
+Q 302.0544 207.648 290.8224 207.648
+L 238.1184 207.648
+Q 226.8864 207.648 226.8864 214.2
+L 226.8864 262.08
+Q 226.8864 268.632 238.1184 268.632
+z
+" style="fill: #f9e7e3; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 319.1616 268.632
+L 371.8656 268.632
+Q 383.0976 268.632 383.0976 262.08
+L 383.0976 214.2
+Q 383.0976 207.648 371.8656 207.648
+L 319.1616 207.648
+Q 307.9296 207.648 307.9296 214.2
+L 307.9296 262.08
+Q 307.9296 268.632 319.1616 268.632
+z
+" style="fill: #e2f1ed; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 400.2048 268.632
+L 452.9088 268.632
+Q 464.1408 268.632 464.1408 262.08
+L 464.1408 214.2
+Q 464.1408 207.648 452.9088 207.648
+L 400.2048 207.648
+Q 388.9728 207.648 388.9728 214.2
+L 388.9728 262.08
+Q 388.9728 268.632 400.2048 268.632
+z
+" style="fill: #e2f1ed; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 481.248 268.632
+L 533.952 268.632
+Q 545.184 268.632 545.184 262.08
+L 545.184 214.2
+Q 545.184 207.648 533.952 207.648
+L 481.248 207.648
+Q 470.016 207.648 470.016 214.2
+L 470.016 262.08
+Q 470.016 268.632 481.248 268.632
+z
+" style="fill: #e2f1ed; stroke: #d8e3e1; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_10">
+   <path d="M 0 7.056
+L 864 7.056
+L 864 -0
+L 0 -0
+z
+" style="fill: #147d75"/>
+  </g>
+  <g id="patch_11">
+   <path d="M 135.051891 239.4
+Q 142.90298 239.4 149.300625 239.4
+" style="fill: none; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 144.100625 236.8
+L 149.300625 239.4
+L 144.100625 242
+z
+" style="fill: #5f727b; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+  </g>
+  <g id="patch_12">
+   <path d="M 216.095091 239.4
+Q 223.94618 239.4 230.343825 239.4
+" style="fill: none; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 225.143825 236.8
+L 230.343825 239.4
+L 225.143825 242
+z
+" style="fill: #5f727b; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+  </g>
+  <g id="patch_13">
+   <path d="M 297.138291 239.4
+Q 304.98938 239.4 311.387025 239.4
+" style="fill: none; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 306.187025 236.8
+L 311.387025 239.4
+L 306.187025 242
+z
+" style="fill: #5f727b; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+  </g>
+  <g id="patch_14">
+   <path d="M 378.181491 239.4
+Q 386.03258 239.4 392.430225 239.4
+" style="fill: none; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 387.230225 236.8
+L 392.430225 239.4
+L 387.230225 242
+z
+" style="fill: #5f727b; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+  </g>
+  <g id="patch_15">
+   <path d="M 459.224691 239.4
+Q 467.07578 239.4 473.473425 239.4
+" style="fill: none; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+   <path d="M 468.273425 236.8
+L 473.473425 239.4
+L 468.273425 242
+z
+" style="fill: #5f727b; stroke: #5f727b; stroke-width: 1.3; stroke-linecap: round"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #147d75" x="44.064" y="33.275312" transform="rotate(-0 44.064 33.275312)">AI RELIABILITY / StreamSutureLab</text>
+  </g>
+  <g id="text_2">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5f727b" x="820.8" y="32.999375" transform="rotate(-0 820.8 32.999375)">04   •   V0.2.0</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 29px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="43.2" y="77.554188" transform="rotate(-0 43.2 77.554188)">Never execute a broken tool stream.</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5f727b" x="43.2" y="106.907188" transform="rotate(-0 43.2 106.907188)">Responses API fixture: reconstruct arguments, then verify terminal events.</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5f727b" x="43.2" y="463.919375" transform="rotate(-0 43.2 463.919375)">CONTROLLED FIXTURE  /  ACTUAL LOCAL RESULTS</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5f727b" x="820.8" y="463.919375" transform="rotate(-0 820.8 463.919375)">No model/API benchmark claims</text>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="64.8" y="163.859188" transform="rotate(-0 64.8 163.859188)">Captured function-call sequence</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #147d75" x="101.952" y="235.979062" transform="rotate(-0 101.952 235.979062)">1</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(91.022 277.448375)">ITEM</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(86.162 286.406625)">ADDED</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #147d75" x="182.9952" y="235.979062" transform="rotate(-0 182.9952 235.979062)">2</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(173.53645 277.448375)">ARG</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(165.363325 286.406625)">DELTA 1</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c64c45" x="264.0384" y="235.979062" transform="rotate(-0 264.0384 235.979062)">3</text>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(254.57965 277.448375)">ARG</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(246.406525 286.406625)">DELTA 2</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #147d75" x="345.0816" y="235.979062" transform="rotate(-0 345.0816 235.979062)">4</text>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(332.742225 277.448375)">ARGS</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(332.28035 286.406625)">DONE</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #147d75" x="426.1248" y="235.979062" transform="rotate(-0 426.1248 235.979062)">5</text>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(415.1948 277.448375)">ITEM</text>
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; fill: #5f727b" transform="translate(413.32355 286.406625)">DONE</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #147d75" x="507.168" y="235.979062" transform="rotate(-0 507.168 235.979062)">6</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5f727b" x="507.168" y="281.9275" transform="rotate(-0 507.168 281.9275)">COMPLETED</text>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c64c45" x="67.392" y="323.304375" transform="rotate(-0 67.392 323.304375)">Removed in negative control: ARG DELTA 2</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #152b35" x="67.392" y="355.062" transform="rotate(-0 67.392 355.062)">Expected arguments: {"path": "x"}</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #c64c45" x="67.392" y="379.831125" transform="rotate(-0 67.392 379.831125)">Reconstructed: null</text>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5f727b" x="589.248" y="163.307312" transform="rotate(-0 589.248 163.307312)">DETECTED FINDINGS</text>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 31px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c64c45" x="589.248" y="206.122062" transform="rotate(-0 589.248 206.122062)">4</text>
+  </g>
+  <g id="text_25">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="589.248" y="235.104375" transform="rotate(-0 589.248 235.104375)">Dropped argument fragment</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #147d75" x="590.976" y="282.479375" transform="rotate(-0 590.976 282.479375)">PASS</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="590.976" y="304.931312" transform="rotate(-0 590.976 304.931312)">Intact Responses fixture</text>
+  </g>
+  <g id="text_28">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c64c45" x="590.976" y="333.887375" transform="rotate(-0 590.976 333.887375)">FAIL</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="590.976" y="356.339313" transform="rotate(-0 590.976 356.339313)">Delta ≠ arguments.done</text>
+  </g>
+  <g id="text_30">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #c64c45" x="590.976" y="385.295375" transform="rotate(-0 590.976 385.295375)">FAIL</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b35" x="590.976" y="407.594344" transform="rotate(-0 590.976 407.594344)">Delta ≠ output_item.done</text>
+  </g>
+ </g>
+</svg>

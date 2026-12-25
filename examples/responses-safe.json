@@ -1,0 +1,20 @@
+{
+  "format": "responses",
+  "chunks": [
+    "data: {\"type\": \"response.output_item.added\", \"response_id\": \"r\", \"output_index\": 0, \"item\": {\"type\": \"function_call\", \"id\": \"fc1\", \"call_id\": \"c1\", \"name\": \"read\", \"arguments\": \"\"}}\n\n",
+    "data: {\"type\": \"response.function_call_arguments.delta\", \"response_id\": \"r\", \"item_id\": \"fc1\", \"output_index\": 0, \"delta\": \"{\\\"path\\\":\"}\n\n",
+    "data: {\"type\": \"response.function_call_arguments.delta\", \"response_id\": \"r\", \"item_id\": \"fc1\", \"output_index\": 0, \"delta\": \"\\\"x\\\"}\"}\n\n",
+    "data: {\"type\": \"response.function_call_arguments.done\", \"response_id\": \"r\", \"item_id\": \"fc1\", \"output_index\": 0, \"arguments\": \"{\\\"path\\\":\\\"x\\\"}\"}\n\n",
+    "data: {\"type\": \"response.output_item.done\", \"response_id\": \"r\", \"output_index\": 0, \"item\": {\"type\": \"function_call\", \"id\": \"fc1\", \"call_id\": \"c1\", \"name\": \"read\", \"arguments\": \"{\\\"path\\\":\\\"x\\\"}\"}}\n\n",
+    "data: {\"type\": \"response.completed\", \"response\": {\"id\": \"r\", \"status\": \"completed\"}}\n\n"
+  ],
+  "expected": [
+    {
+      "id": "c1",
+      "name": "read",
+      "args": {
+        "path": "x"
+      }
+    }
+  ]
+}

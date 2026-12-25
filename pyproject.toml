@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "streamsuturelab"
+version = "0.2.1"
+description = "Verify streamed tool-call reconstruction against an expected final call set"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = []
+[project.scripts]
+streamsuturelab = "streamsuturelab:main"
+[tool.setuptools]
+py-modules = ["streamsuturelab"]
