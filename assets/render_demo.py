@@ -2,14 +2,15 @@
 Run from any directory: python assets/render_demo.py (requires matplotlib).
 """
 
-from pathlib import Path
 import json
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle, FancyArrowPatch
 import numpy as np
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,9 +72,7 @@ def box(x, y, w, h, bg=WHITE, edge=LINE):
 
 
 def layout(name, headline, subtitle, index):
-    fig.add_artist(
-        Rectangle((0, 0.986), 1, 0.014, transform=fig.transFigure, fc=TEAL, ec="none")
-    )
+    fig.add_artist(Rectangle((0, 0.986), 1, 0.014, transform=fig.transFigure, fc=TEAL, ec="none"))
     tx(0.051, 0.94, "AI RELIABILITY / " + name, 11, TEAL, "bold")
     tx(0.95, 0.94, index + "   •   V0.2.0", 10, MUTED, "bold", "right")
     tx(0.05, 0.862, headline, 29, INK, "bold")
@@ -125,9 +124,12 @@ def arrow(x1, y1, x2, y2, color=MUTED):
 
 
 def finish():
-    fig.savefig(ROOT / "assets" / "demo.svg", facecolor=BG)
-    svg = ROOT / "assets" / "demo.svg"
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
+    fig.savefig(ROOT / "assets" / "fixture-chart.svg", facecolor=BG)
+    svg = ROOT / "assets" / "fixture-chart.svg"
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n",
+        encoding="utf-8",
+    )
     fig.savefig(ROOT / "assets" / "demo.png", dpi=180, facecolor=BG)
     plt.close(fig)
 
@@ -151,12 +153,12 @@ labels = [
     "COMPLETED",
 ]
 xs = np.linspace(0.083, 0.552, 6)
-for i, (x, l) in enumerate(zip(xs, labels)):
+for i, (x, label) in enumerate(zip(xs, labels)):
     c = RED if i == 2 else TEAL
     bg = ROSE if i == 2 else PALE
     box(x, 0.475, 0.071, 0.105, bg)
     tx(x + 0.035, 0.54, str(i + 1), 15, c, "bold", "center")
-    tx(x + 0.035, 0.445, l.replace(" ", "\n", 1), 8, MUTED, "bold", "center")
+    tx(x + 0.035, 0.445, label.replace(" ", "\n", 1), 8, MUTED, "bold", "center")
     if i < 5:
         arrow(x + 0.071, 0.525, xs[i + 1], 0.525)
 tx(0.078, 0.365, "Removed in negative control: ARG DELTA 2", 12, RED, "bold")

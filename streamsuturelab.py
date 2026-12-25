@@ -37,7 +37,7 @@ def audit_responses(b):
             issue("event_after_end")
             continue
         try:
-            e = json.loads(payload)
+            e = _read_json(payload)
         except ValueError:
             issue("malformed_event_json")
             continue
@@ -46,10 +46,18 @@ def audit_responses(b):
             continue
         typ = e.get("type")
         i = e.get("output_index")
+        if typ in (
+            "response.function_call_arguments.delta",
+            "response.function_call_arguments.done",
+        ) or (
+            typ in ("response.output_item.added", "response.output_item.done")
+            and isinstance(e.get("item"), dict)
+            and e["item"].get("type") == "function_call"
+        ):
+            if type(i) is not int or i < 0:
+                raise ValueError("invalid output_index")
         event_rid = e.get("response_id") or (
-            e.get("response", {}).get("id")
-            if isinstance(e.get("response"), dict)
-            else None
+            e.get("response", {}).get("id") if isinstance(e.get("response"), dict) else None
         )
         if event_rid:
             if rid is not None and rid != event_rid:
@@ -67,12 +75,7 @@ def audit_responses(b):
                 issue("incomplete_finish", i)
             terminal = True
             continue
-        if (
-            typ == "response.output_item.added"
-            and e.get("item", {}).get("type") == "function_call"
-        ):
-            if type(i) != int or i < 0:
-                raise ValueError("invalid output_index")
+        if typ == "response.output_item.added" and e.get("item", {}).get("type") == "function_call":
             if i in rows:
                 issue("duplicate_item", i)
                 continue
@@ -108,8 +111,7 @@ def audit_responses(b):
                 if "".join(r["parts"]) != e.get("arguments"):
                     issue("delta_done_mismatch", i)
         elif (
-            typ == "response.output_item.done"
-            and e.get("item", {}).get("type") == "function_call"
+            typ == "response.output_item.done" and e.get("item", {}).get("type") == "function_call"
         ):
             if i not in rows:
                 issue("missing_item", i)
@@ -137,7 +139,7 @@ def audit_responses(b):
         if not all(isinstance(r[k], str) and r[k] for k in ("item_id", "id", "name")):
             issue("missing_identity", i)
         try:
-            args = json.loads("".join(r["parts"]))
+            args = _read_json("".join(r["parts"]))
             if not isinstance(args, dict):
                 raise ValueError
         except (ValueError, TypeError):
@@ -151,7 +153,38 @@ def audit_responses(b):
     return {"pass": not issues, "calls": actual, "issues": issues, "terminal": terminal}
 
 
+def _unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _finite_number(token):
+    import math
+
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON number")
+    return value
+
+
+def _read_json(text):
+    import json
+
+    return json.loads(
+        text,
+        object_pairs_hook=_unique_object,
+        parse_constant=_finite_number,
+        parse_float=_finite_number,
+    )
+
+
 def audit(b):
+    if not isinstance(b, dict):
+        raise ValueError("JSON object required")
     mode = b["format"]
     if mode == "responses":
         if not isinstance(b.get("expected"), list):
@@ -179,7 +212,7 @@ def audit(b):
             terminal = True
             continue
         try:
-            e = json.loads(payload)
+            e = _read_json(payload)
         except ValueError:
             add("malformed_event_json")
             continue
@@ -191,7 +224,7 @@ def audit(b):
                 add("provider_error")
                 continue
             for c in e.get("choices", []):
-                if c.get("index", 0) != 0:
+                if type(c.get("index", 0)) is not int or c.get("index", 0) != 0:
                     raise ValueError("single choice index 0 supported")
                 if finish:
                     add("choice_after_finish")
@@ -201,7 +234,7 @@ def audit(b):
                         add("incomplete_finish")
                 for t in c.get("delta", {}).get("tool_calls", []):
                     idx = t["index"]
-                    if type(idx) != int or idx < 0:
+                    if type(idx) is not int or idx < 0:
                         raise ValueError("invalid tool index")
                     r = rows.setdefault(
                         idx, {"id": None, "name": None, "parts": [], "closed": True}
@@ -218,6 +251,10 @@ def audit(b):
                         r["parts"].append(f["arguments"])
         else:
             typ = e.get("type")
+            if typ in ("content_block_start", "content_block_delta", "content_block_stop") and (
+                type(e.get("index")) is not int or e["index"] < 0
+            ):
+                raise ValueError("invalid block index")
             if typ == "message_start":
                 if started:
                     add("duplicate_start")
@@ -277,7 +314,7 @@ def audit(b):
         ):
             add("missing_identity", i)
         try:
-            args = json.loads("".join(r["parts"])) if r["parts"] else r.get("initial")
+            args = _read_json("".join(r["parts"])) if r["parts"] else r.get("initial")
             if not isinstance(args, dict):
                 raise ValueError
         except (ValueError, TypeError):
@@ -292,24 +329,34 @@ def audit(b):
     return {"pass": not issues, "calls": actual, "issues": issues, "terminal": terminal}
 
 
+__version__ = "0.2.1"
+
+
 def main(argv=None):
-    import argparse, json, sys
+    import argparse
+    import json
+    import sys
     from pathlib import Path
 
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--version", action="version", version=f"streamsuturelab {__version__}")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
+    output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
     p.add_argument("bundle", type=Path)
     a = p.parse_args(argv)
     try:
         if a.bundle.stat().st_size > 16_000_000:
             raise ValueError("input exceeds 16 MB")
-        b = json.loads(
-            a.bundle.read_text(encoding="utf-8"),
-            parse_constant=lambda x: (_ for _ in ()).throw(
-                ValueError("nonfinite number")
-            ),
-        )
+        b = _read_json(a.bundle.read_text(encoding="utf-8"))
         r = audit(b)
-        print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
+        if a.summary:
+            verdict = "PASS" if r["pass"] else "REVIEW"
+            print(
+                f"{verdict}  calls={len(r['calls'])}  terminal={r['terminal']}  issues={len(r['issues'])}"
+            )
+        else:
+            print(json.dumps(r, indent=2, ensure_ascii=True, allow_nan=False))
         return 0 if r["pass"] else 1
     except (
         ValueError,
