@@ -1,18 +1,12 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="StreamSutureLab · Streaming  /  Tool calls" width="960">
-</p>
-
 <h1 align="center">StreamSutureLab</h1>
 
-<p align="center"><strong>Did every argument fragment reach the right call?</strong></p>
-
-<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 0 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="632"></p>
+<p align="center"><strong>Check each tool’s arguments after the last SSE event.</strong></p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+<p align="center"><img src="assets/banner.svg" alt="The final fragments for read and find arrive in reverse order." width="960"></p>
 
-**Replay a capture in one minute** · A local SSE response contains a `lookup` call for `台北`. Compare its raw UTF-8 body with the [expected call](examples/expected.json).
+**Replay a capture in one minute** · The saved response requests `lookup` for `台北`. Compare the raw UTF-8 body with the [expected call](examples/expected.json) without contacting the service.
 
 ```bash
 python streamsuturelab.py examples/expected.json --sse examples/city.sse --summary
@@ -22,7 +16,11 @@ python streamsuturelab.py examples/expected.json --sse examples/city.sse --summa
 PASS  calls=1  terminal=True  issues=0
 ```
 
-No network access or tool execution. Save the decompressed SSE body without HTTP headers or transfer framing.
+The replay only reads the capture. It never runs the tool. Save the decompressed SSE body without HTTP headers or transfer framing.
+
+<p align="center"><img src="assets/badges.svg" alt="Python 3.10+ · Dependencies 0 · Version 0.2.1 · Ruff 0.17.8 · License 0BSD" width="635"></p>
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
 ## Why StreamSutureLab?
 
@@ -32,7 +30,7 @@ Both example streams end with `[DONE]`. The broken stream loses the final argume
 - A stream terminates after dropping the final bytes of a JSON object.
 - A Responses final item disagrees with its accumulated deltas.
 
-![Terminal events alone cannot validate arguments](assets/concept.svg)
+![Matching index 0 with 2} and index 1 with foo"} restores both argument objects.](assets/concept.svg)
 
 ## Quick start
 
@@ -50,7 +48,7 @@ To exercise a deliberate failure directly from the checkout, run the next comman
 python streamsuturelab.py examples/broken.json --summary
 ```
 
-![Recorded CLI output and exit codes for StreamSutureLab](assets/demo.svg)
+![Two JSON streams and one captured response yield exit codes 0, 1 and 0.](assets/demo.svg)
 
 [Passing report](examples/safe-report.json) · [Failing report](examples/broken-report.json) · [Original plot](assets/demo.png). Both controls use synthetic data.
 

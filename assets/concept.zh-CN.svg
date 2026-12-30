@@ -1,36 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
-<title id="title">StreamSutureLab · 终止事件不足以证明参数完整</title>
-<desc id="desc">完整流 / read  /  find / {&quot;x&quot;: 2}   {&quot;q&quot;: &quot;foo&quot;} / terminal = true / 丢失尾片 / read  /  find / null       null / invalid_arguments</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#64d8ef" stop-opacity=".11"/><stop offset="1" stop-color="#64d8ef" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<title id="title">沿索引追踪两个增量事件中的调用</title>
+<desc id="desc">沿索引追踪两个增量事件中的调用</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">终止事件不足以证明参数完整</text>
-<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">完整流</text>
-<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">read  /  find</text>
-<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">{"x": 2}   {"q": "foo"}</text>
-<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">terminal = true</text>
-<rect x="53" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="110.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">delta</text>
-<path d="M173 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="184" y="168" width="115" height="39" rx="7" fill="#68e9c0" stroke="none"/>
-<text x="241.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">args</text>
-<path d="M304 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="316" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="373.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">[DONE]</text>
-<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">丢失尾片</text>
-<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">read  /  find</text>
-<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">null       null</text>
-<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">invalid_arguments</text>
-<rect x="514" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="571.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">delta</text>
-<path d="M634 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="645" y="168" width="115" height="39" rx="7" fill="#ffae86" stroke="none"/>
-<text x="702.5" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">args</text>
-<path d="M765 184l4 4-4 4" fill="none" stroke="#7996b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="777" y="168" width="115" height="39" rx="7" fill="#243954" stroke="none"/>
-<text x="834.5" y="193" text-anchor="middle" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="650">[DONE]</text>
+<rect x="0" y="0" width="960" height="344" rx="0" fill="#101016"/>
+<text x="32" y="46" font-size="28" fill="#f8f9fb" font-weight="700" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">按调用索引拼接片段</text>
+<rect x="777" y="21" width="150" height="32" rx="7" fill="#202129"/>
+<text x="852.0" y="42.44" font-size="16" fill="#f8f9fb" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">safe.json</text>
+<text x="34" y="93" font-size="16" fill="#b1b1c0" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">索引</text>
+<text x="178" y="93" font-size="16" fill="#b1b1c0" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">首个增量</text>
+<text x="446" y="93" font-size="16" fill="#b1b1c0" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">后续增量</text>
+<text x="701" y="93" font-size="16" fill="#b1b1c0" font-weight="600" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">解析后的参数</text>
+<text x="34" y="145" font-size="19" fill="#79e1ef" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">0  read</text>
+<rect x="173" y="116" width="159" height="46" rx="5" fill="#18272c"/>
+<text x="252" y="145" font-size="20" fill="#79e1ef" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">{"x":</text>
+<rect x="441" y="116" width="159" height="46" rx="5" fill="#18272c"/>
+<text x="520" y="145" font-size="20" fill="#79e1ef" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">2}</text>
+<text x="385" y="147" font-size="27" fill="#b1b1c0" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">+</text>
+<line x1="625" y1="139" x2="676" y2="139" stroke="#79e1ef" stroke-width="2"/>
+<polygon points="676,139 668.19,143.472 668.19,134.528" fill="#79e1ef"/>
+<text x="702" y="146" font-size="21" fill="#f8f9fb" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">{"x": 2}</text>
+<text x="34" y="221" font-size="19" fill="#ff947f" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">1  find</text>
+<rect x="173" y="192" width="159" height="46" rx="5" fill="#2b1c1c"/>
+<text x="252" y="221" font-size="20" fill="#ff947f" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">{"q":"</text>
+<rect x="441" y="192" width="159" height="46" rx="5" fill="#2b1c1c"/>
+<text x="520" y="221" font-size="20" fill="#ff947f" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">foo"}</text>
+<text x="385" y="223" font-size="27" fill="#b1b1c0" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="middle">+</text>
+<line x1="625" y1="215" x2="676" y2="215" stroke="#ff947f" stroke-width="2"/>
+<polygon points="676,215 668.19,219.472 668.19,210.528" fill="#ff947f"/>
+<text x="702" y="222" font-size="21" fill="#f8f9fb" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">{"q": "foo"}</text>
+<line x1="34" y1="269" x2="924" y2="269" stroke="#3d3d4b" stroke-width="1"/>
+<text x="34" y="311" font-size="17" fill="#ff947f" font-weight="700" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">broken.json</text>
+<text x="194" y="311" font-size="18" fill="#f8f9fb" font-weight="500" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">第二个增量事件缺失。虽然收到 [DONE]，两串 JSON 参数仍然不完整。</text>
 </g>
 </svg>

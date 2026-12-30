@@ -1,18 +1,12 @@
-<p align="center">
-  <img src="assets/banner.zh-CN.svg" alt="StreamSutureLab · 流式接口  /  工具调用" width="960">
-</p>
-
 <h1 align="center">StreamSutureLab</h1>
 
-<p align="center"><strong>每段参数都送到了正确的调用吗？</strong></p>
-
-<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 0 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="540"></p>
+<p align="center"><strong>SSE 结束后，逐个核对工具收到的参数。</strong></p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
 
-[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+<p align="center"><img src="assets/banner.zh-CN.svg" alt="read 和 find 两次调用的尾部片段逆序到达。" width="960"></p>
 
-**一分钟回放流式响应** · 本地 SSE 文件中有一次查询“台北”的 `lookup` 调用。把 UTF-8 响应正文与[预期调用](examples/expected.json)逐项对照。
+**一分钟回放原始响应** · 本地响应里有一次查询“台北”的 `lookup` 调用。无需连接服务，用 UTF-8 正文核对[预期调用](examples/expected.json)。
 
 ```bash
 python streamsuturelab.py examples/expected.json --sse examples/city.sse --summary
@@ -22,7 +16,11 @@ python streamsuturelab.py examples/expected.json --sse examples/city.sse --summa
 PASS  calls=1  terminal=True  issues=0
 ```
 
-全程离线，不执行工具。保存解压后的 SSE 正文，去除 HTTP 头与传输层分块标记。
+回放只读取文件，不执行工具。请保存解压后的 SSE 正文，去除 HTTP 头与传输层分块标记。
+
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.10+ · 运行依赖 0 · 版本 0.2.1 · Ruff 0.17.8 · 许可 0BSD" width="531"></p>
+
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
 ## 为什么使用 StreamSutureLab
 
@@ -32,7 +30,7 @@ PASS  calls=1  terminal=True  issues=0
 - 参数 JSON 丢失尾部后，流仍正常结束。
 - Responses 的最终条目与累积增量不一致。
 
-![终止事件不足以证明参数完整](assets/concept.zh-CN.svg)
+![把尾部片段按索引 0 和 1 分配，分别还原 read 与 find 的参数。](assets/concept.zh-CN.svg)
 
 ## 快速开始
 
@@ -50,7 +48,7 @@ python -m streamsuturelab examples/safe.json --json
 python streamsuturelab.py examples/broken.json --summary
 ```
 
-![实测命令行输出与退出码 · StreamSutureLab](assets/demo.zh-CN.svg)
+![两份 JSON 流和一份响应正文依次返回 0、1 和 0。](assets/demo.zh-CN.svg)
 
 [通过报告](examples/safe-report.json) · [失败报告](examples/broken-report.json) · [原始图表](assets/demo.png)。对照案例使用合成数据。
 
