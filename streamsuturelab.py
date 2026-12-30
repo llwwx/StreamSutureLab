@@ -1,6 +1,28 @@
 """Reconstruct bounded synchronous tool SSE streams; never executes tools."""
 
+import codecs
+import io
 import json
+
+MAX_BYTES = 16_000_000
+
+
+def audit_bytes(metadata, chunks):
+    """Audit captured SSE bytes without assuming HTTP chunks align with text."""
+    if not isinstance(metadata, dict) or "chunks" in metadata:
+        raise ValueError("raw SSE requires metadata without inline chunks")
+    decoder = codecs.getincrementaldecoder("utf-8")("strict")
+    total = 0
+    text = io.StringIO()
+    for part in chunks:
+        if not isinstance(part, bytes):
+            raise ValueError("SSE chunks must be bytes")
+        total += len(part)
+        if total > MAX_BYTES:
+            raise ValueError("raw SSE exceeds 16 MB")
+        text.write(decoder.decode(part))
+    text.write(decoder.decode(b"", final=True))
+    return audit({**metadata, "chunks": [text.getvalue().removeprefix("\ufeff")]})
 
 
 def frames(chunks):
@@ -75,16 +97,25 @@ def audit_responses(b):
                 issue("incomplete_finish", i)
             terminal = True
             continue
+        if typ in ("response.output_item.added", "response.output_item.done") and not isinstance(
+            e.get("item"), dict
+        ):
+            issue("malformed_event", i)
+            continue
         if typ == "response.output_item.added" and e.get("item", {}).get("type") == "function_call":
             if i in rows:
                 issue("duplicate_item", i)
                 continue
             item = e["item"]
+            arguments = item.get("arguments", "")
+            if not isinstance(arguments, str):
+                issue("invalid_arguments", i)
+                arguments = ""
             rows[i] = {
                 "item_id": item.get("id"),
                 "id": item.get("call_id"),
                 "name": item.get("name"),
-                "parts": [item.get("arguments", "")],
+                "parts": [arguments],
                 "args_done": False,
                 "item_done": False,
             }
@@ -343,13 +374,23 @@ def main(argv=None):
     output = p.add_mutually_exclusive_group()
     output.add_argument("--summary", action="store_true", help="Print a one-line verdict")
     output.add_argument("--json", action="store_true", help="Print the full JSON report (default)")
+    p.add_argument(
+        "--sse",
+        type=Path,
+        metavar="CAPTURE",
+        help="Read a raw UTF-8 SSE body. Supply format and expected in the JSON bundle, omitting chunks.",
+    )
     p.add_argument("bundle", type=Path)
     a = p.parse_args(argv)
     try:
         if a.bundle.stat().st_size > 16_000_000:
             raise ValueError("input exceeds 16 MB")
         b = _read_json(a.bundle.read_text(encoding="utf-8"))
-        r = audit(b)
+        if a.sse is not None:
+            with a.sse.open("rb") as stream:
+                r = audit_bytes(b, iter(lambda: stream.read(65536), b""))
+        else:
+            r = audit(b)
         if a.summary:
             verdict = "PASS" if r["pass"] else "REVIEW"
             print(

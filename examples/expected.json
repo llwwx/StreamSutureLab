@@ -1,0 +1,12 @@
+{
+  "format": "openai",
+  "expected": [
+    {
+      "id": "weather",
+      "name": "lookup",
+      "args": {
+        "city": "台北"
+      }
+    }
+  ]
+}

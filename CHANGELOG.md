@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Read bounded raw UTF-8 SSE captures from --sse or audit_bytes(), including split code points and CRLF boundaries. Reject mixed inline and external input.
+
+
 ## 0.2.1
 
 - Pin verified GitHub Actions revisions and standard runner labels.

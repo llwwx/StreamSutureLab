@@ -12,6 +12,18 @@
 
 [快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
 
+**一分钟回放流式响应** · 本地 SSE 文件中有一次查询“台北”的 `lookup` 调用。把 UTF-8 响应正文与[预期调用](examples/expected.json)逐项对照。
+
+```bash
+python streamsuturelab.py examples/expected.json --sse examples/city.sse --summary
+```
+
+```text
+PASS  calls=1  terminal=True  issues=0
+```
+
+全程离线，不执行工具。保存解压后的 SSE 正文，去除 HTTP 头与传输层分块标记。
+
 ## 为什么使用 StreamSutureLab
 
 正反例都收到了 `[DONE]`，反例却丢失了 `read` 和 `find` 各自的参数尾片。流已终止，仍留下两个参数错误和一个预期调用不匹配。
@@ -66,6 +78,21 @@ assert "delta_done_mismatch" in {issue["code"] for issue in report["issues"]}
   run: python -m streamsuturelab examples/safe.json --summary
 ```
 
+### 验证任意字节分块
+
+```python
+import json
+from pathlib import Path
+from streamsuturelab import audit_bytes
+
+metadata = json.loads(Path("examples/expected.json").read_text(encoding="utf-8"))
+with Path("examples/city.sse").open("rb") as capture:
+    result = audit_bytes(metadata, iter(lambda: capture.read(1), b""))
+assert result["calls"][0]["args"]["city"] == "台北"
+```
+
+解码器接受开头的 UTF-8 BOM，拒绝无效或截断的字符，最多接收 16,000,000 字节后进行常规帧检查。换行归一化后的 8,000,000 字符上限仍然有效。直接读取原始字节时，元数据中保留 `format` 和 `expected`，省略 `chunks`。
+
 ## 输入与输出
 
 | 字段 | 约束与含义 |
@@ -89,6 +116,7 @@ assert "delta_done_mismatch" in {issue["code"] for issue in report["issues"]}
 | 参数 | 作用 |
 |---|---|
 | `bundle` | UTF-8 JSON 文件，最多 16,000,000 字节，拒绝重复键和非有限数。 |
+| `--sse CAPTURE` | 将原始事件流文件与元数据 JSON 配合使用。 |
 | `--summary` | 输出一行结论和统计量。 |
 | `--json` | 输出完整报告，默认采用此格式。 |
 | `--version` | 显示版本号。 |
@@ -102,9 +130,9 @@ assert "delta_done_mismatch" in {issue["code"] for issue in report["issues"]}
 
 ## 适用范围与限制
 
-仅离线回放，不执行工具。请先解码 HTTP 字节，独立保存预期调用列表。示例只覆盖特定事件序列。捕获的参数可能含有隐私数据。
+仅离线回放，不执行工具。请独立保存预期调用列表。示例只覆盖特定事件序列。捕获的参数可能含有隐私数据。
 
-[OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) · [StreamLens](https://github.com/alexandrmotologa/streamlens) · [OpenAI function-calling stream](https://developers.openai.com/api/docs/guides/function-calling)
+[OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) · [StreamLens](https://github.com/alexandrmotologa/streamlens)
 
 ## 开发与验证
 

@@ -1,0 +1,5 @@
+: local capture
+data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"weather","type":"function","function":{"name":"lookup","arguments":"{\"city\":\"台北\"}"}}]},"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+

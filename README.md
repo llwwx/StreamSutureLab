@@ -12,6 +12,18 @@
 
 [Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
+**Replay a capture in one minute** · A local SSE response contains a `lookup` call for `台北`. Compare its raw UTF-8 body with the [expected call](examples/expected.json).
+
+```bash
+python streamsuturelab.py examples/expected.json --sse examples/city.sse --summary
+```
+
+```text
+PASS  calls=1  terminal=True  issues=0
+```
+
+No network access or tool execution. Save the decompressed SSE body without HTTP headers or transfer framing.
+
 ## Why StreamSutureLab?
 
 Both example streams end with `[DONE]`. The broken stream loses the final argument fragments for `read` and `find`. It reaches a terminal state with two invalid argument objects and one mismatch against the expected calls.
@@ -66,6 +78,21 @@ After installing the project in CI, add this step. Replace the control with your
   run: python -m streamsuturelab examples/safe.json --summary
 ```
 
+### Verify arbitrary byte boundaries
+
+```python
+import json
+from pathlib import Path
+from streamsuturelab import audit_bytes
+
+metadata = json.loads(Path("examples/expected.json").read_text(encoding="utf-8"))
+with Path("examples/city.sse").open("rb") as capture:
+    result = audit_bytes(metadata, iter(lambda: capture.read(1), b""))
+assert result["calls"][0]["args"]["city"] == "台北"
+```
+
+The decoder accepts a leading UTF-8 BOM, rejects malformed or incomplete characters and buffers at most 16,000,000 input bytes before ordinary frame checks. The limit of 8,000,000 normalized characters still applies. Keep `format` and `expected` in metadata and omit `chunks` in raw mode.
+
 ## Data contract
 
 | Field | Contract |
@@ -89,6 +116,7 @@ First `issues` record from the failing report
 | Argument | Behavior |
 |---|---|
 | `bundle` | UTF-8 JSON file up to 16,000,000 bytes. Rejects duplicate keys and nonfinite numbers. |
+| `--sse CAPTURE` | Read the event stream from a raw file alongside the metadata JSON. |
 | `--summary` | Print a one-line verdict and counts. |
 | `--json` | Print the full report. This is the default. |
 | `--version` | Show the release version. |
@@ -102,9 +130,9 @@ First `issues` record from the failing report
 
 ## Scope and limits
 
-Replay is offline and never executes tools. Decode HTTP bytes upstream and keep an independent expected call list. These examples cover selected event sequences only. Captured arguments may contain private data.
+Replay is offline and never executes tools. Keep an independent expected call list. These examples cover selected event sequences only. Captured arguments may contain private data.
 
-[OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) · [StreamLens](https://github.com/alexandrmotologa/streamlens) · [OpenAI function-calling stream](https://developers.openai.com/api/docs/guides/function-calling)
+[OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling) · [StreamLens](https://github.com/alexandrmotologa/streamlens)
 
 ## Development and verification
 
